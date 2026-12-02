@@ -98,3 +98,8 @@ while hero.est_vivant() and hero.tour < 10:
         force_potion = random.randint(2, 6)
         print(f"\nVous avez trouvé une potion! Elle vous ajoute {force_potion} PV!\n")
         hero.pv += force_potion
+
+if hero.est_vivant():
+    print(f"Vous avez gagné! Vous avez tué {hero.monstres_vaincus} monstre(s). Bravo!")
+else:
+    print(f"Vous avez perdu... Vous avez survécu {hero.tour} tours et avez tué {hero.monstres_vaincus} monstre(s).")
