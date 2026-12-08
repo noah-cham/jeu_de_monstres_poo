@@ -12,16 +12,9 @@ NOMS_MONSTRES = ["gobelin", "loup", "dragon"]
 
 class Monstre:
     """Représente un monstre avec un nom et une force."""
-    def __init__(self, nom, force):
-        self.nom = nom
-        self.force = force
-
-
-def creer_monstre_aleatoire():
-    """Crée un monstre avec un nom et une force choisis au hasard."""
-    nom = random.choice(NOMS_MONSTRES)
-    force = random.randint(1, 8)
-    return Monstre(nom, force)
+    def __init__(self):
+        self.nom = random.choice(NOMS_MONSTRES)
+        self.force = random.randint(1, 8)
 
 
 class Heros:
@@ -81,18 +74,18 @@ hero = Heros()
 
 
 while hero.est_vivant() and hero.tour < 10:
-    monstre = creer_monstre_aleatoire()
-    print(f"Il y a un {monstre.nom}")
-    choix = input("Combattre, éviter ou règles ? ")
-    if choix == "combattre":
+    monstre = Monstre()
+    hero.afficher_etat()
+    print(f"Il y a un {monstre.nom} de force {monstre.force}. Voulez-vous :")
+    choix = input("(c)ombattre, (e)viter ou (r)ègles ? ")
+    if choix == "c":
         hero.combattre()
         hero.tour += 1
-    elif choix == "éviter":
+    elif choix == "e":
         hero.eviter()
         hero.tour += 1
-    elif choix == "règles":
+    elif choix == "r":
         afficher_regles()
-    hero.afficher_etat()
     potion = random.randint(1, 15)
     if potion == 1:
         force_potion = random.randint(2, 6)
